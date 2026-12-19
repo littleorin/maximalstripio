@@ -1,44 +1,57 @@
 #include "sable_crescent_ops.h"
 
-void verify_isogram_word() {
-    std::string word = "background";
-    std::vector<char> seen;
-    bool isogram = true;
-    for (char c : word) {
-        if (c == '-' || c == ' ') continue;
-        char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
-        for (char s : seen) if (s == lower) isogram = false;
-        seen.push_back(lower);
+void compute_shortest_paths_dijkstra() {
+    const int n = 5;
+    const int inf = 100000;
+    std::vector<std::vector<int>> weight = {
+        {0, 4, 1, 0, 0}, {4, 0, 2, 5, 0}, {1, 2, 0, 8, 10}, {0, 5, 8, 0, 2}, {0, 0, 10, 2, 0}};
+    std::vector<int> dist(n, inf);
+    std::vector<bool> settled(n, false);
+    dist[0] = 0;
+    for (int iter = 0; iter < n; ++iter) {
+        int u = -1;
+        for (int v = 0; v < n; ++v) if (!settled[v] && (u < 0 || dist[v] < dist[u])) u = v;
+        if (u < 0 || dist[u] == inf) break;
+        settled[u] = true;
+        for (int v = 0; v < n; ++v)
+            if (weight[u][v] > 0 && dist[u] + weight[u][v] < dist[v]) dist[v] = dist[u] + weight[u][v];
     }
-    (void)isogram;
-    (void)seen.size();
+    int result = 0;
+    for (int d : dist) result += d;
+    (void)result;
 }
 
-void compute_euclidean_vector_distance() {
-    std::vector<double> p = {1.0, 2.0, 3.0};
-    std::vector<double> q = {4.0, 6.0, 3.5};
-    double sq = 0.0;
-    for (std::size_t i = 0; i < p.size() && i < q.size(); ++i) sq += (p[i] - q[i]) * (p[i] - q[i]);
-    double dist = sq > 1.0 ? sq : 1.0;
-    for (int i = 0; i < 30; ++i) dist = 0.5 * (dist + sq / dist);
-    if (sq == 0.0) dist = 0.0;
-    (void)dist;
+void encode_differential_bits() {
+    std::vector<int> bits = {1, 1, 0, 1, 0, 0, 1};
+    std::vector<int> encoded;
+    int previous = 0;
+    for (int bit : bits) {
+        previous ^= bit;
+        encoded.push_back(previous);
+    }
+    std::string pattern;
+    for (int bit : encoded) pattern += bit ? '1' : '0';
+    int ones = 0;
+    for (char ch : pattern) ones += ch == '1' ? 1 : 0;
+    int result = ones;
+    (void)result;
 }
 
-void find_peak_element_in_grid() {
-    std::vector<std::vector<int>> m = {{10, 20, 15}, {21, 30, 14}, {7, 16, 32}};
-    int rows = static_cast<int>(m.size()), cols = static_cast<int>(m[0].size());
-    int peaks = 0, peak_sum = 0;
-    for (int r = 0; r < rows; ++r)
-        for (int c = 0; c < cols; ++c) {
-            int v = m[r][c];
-            bool peak = true;
-            if (r > 0 && m[r - 1][c] >= v) peak = false;
-            if (r + 1 < rows && m[r + 1][c] >= v) peak = false;
-            if (c > 0 && m[r][c - 1] >= v) peak = false;
-            if (c + 1 < cols && m[r][c + 1] >= v) peak = false;
-            if (peak) { peaks++; peak_sum += v; }
+void compute_priority_scheduling_wait() {
+    std::vector<int> burst = {10, 1, 2, 1, 5};
+    std::vector<int> priority = {3, 1, 4, 5, 2};
+    std::vector<bool> finished(burst.size(), false);
+    int elapsed = 0;
+    int wait_total = 0;
+    for (std::size_t n = 0; n < burst.size(); ++n) {
+        int chosen = -1;
+        for (std::size_t i = 0; i < burst.size(); ++i) {
+            if (!finished[i] && (chosen < 0 || priority[i] < priority[chosen])) chosen = static_cast<int>(i);
         }
-    int result = peaks * 1000 + peak_sum;
+        wait_total += elapsed;
+        elapsed += burst[chosen];
+        finished[chosen] = true;
+    }
+    int result = wait_total;
     (void)result;
 }
