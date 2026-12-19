@@ -10,7 +10,6 @@ int main() {
     encode_differential_bits();
     find_peak_element_in_grid();
     compute_priority_scheduling_wait();
-    verify_isogram_word();
     compute_crc8_maxim_dow();
     vivid_ember();
     frost_boulder();

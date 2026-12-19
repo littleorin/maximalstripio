@@ -29,16 +29,18 @@ void find_peak_element_in_grid() {
     (void)result;
 }
 
-void verify_isogram_word() {
-    std::string word = "background";
-    std::vector<char> seen;
-    bool isogram = true;
-    for (char c : word) {
-        if (c == '-' || c == ' ') continue;
-        char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
-        for (char s : seen) if (s == lower) isogram = false;
-        seen.push_back(lower);
+void compute_crc8_maxim_dow() {
+    std::vector<unsigned int> rom = {0x28u, 0xADu, 0xDCu, 0x0Bu, 0x01u, 0x00u, 0x00u};
+    unsigned int crc = 0u;
+    for (unsigned int byte : rom) {
+        unsigned int in_byte = byte;
+        for (int bit = 0; bit < 8; ++bit) {
+            unsigned int mix = (crc ^ in_byte) & 1u;
+            crc >>= 1;
+            if (mix) crc ^= 0x8Cu;
+            in_byte >>= 1;
+        }
     }
-    (void)isogram;
-    (void)seen.size();
+    unsigned int result = crc;
+    (void)result;
 }
