@@ -36,3 +36,22 @@ void encode_differential_bits() {
     int result = ones;
     (void)result;
 }
+
+void compute_priority_scheduling_wait() {
+    std::vector<int> burst = {10, 1, 2, 1, 5};
+    std::vector<int> priority = {3, 1, 4, 5, 2};
+    std::vector<bool> finished(burst.size(), false);
+    int elapsed = 0;
+    int wait_total = 0;
+    for (std::size_t n = 0; n < burst.size(); ++n) {
+        int chosen = -1;
+        for (std::size_t i = 0; i < burst.size(); ++i) {
+            if (!finished[i] && (chosen < 0 || priority[i] < priority[chosen])) chosen = static_cast<int>(i);
+        }
+        wait_total += elapsed;
+        elapsed += burst[chosen];
+        finished[chosen] = true;
+    }
+    int result = wait_total;
+    (void)result;
+}

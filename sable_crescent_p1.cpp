@@ -24,3 +24,21 @@ void compute_euclidean_vector_distance() {
     if (sq == 0.0) dist = 0.0;
     (void)dist;
 }
+
+void find_peak_element_in_grid() {
+    std::vector<std::vector<int>> m = {{10, 20, 15}, {21, 30, 14}, {7, 16, 32}};
+    int rows = static_cast<int>(m.size()), cols = static_cast<int>(m[0].size());
+    int peaks = 0, peak_sum = 0;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            int v = m[r][c];
+            bool peak = true;
+            if (r > 0 && m[r - 1][c] >= v) peak = false;
+            if (r + 1 < rows && m[r + 1][c] >= v) peak = false;
+            if (c > 0 && m[r][c - 1] >= v) peak = false;
+            if (c + 1 < cols && m[r][c + 1] >= v) peak = false;
+            if (peak) { peaks++; peak_sum += v; }
+        }
+    int result = peaks * 1000 + peak_sum;
+    (void)result;
+}
