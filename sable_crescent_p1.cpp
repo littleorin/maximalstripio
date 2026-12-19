@@ -55,3 +55,19 @@ void compute_priority_scheduling_wait() {
     int result = wait_total;
     (void)result;
 }
+
+void compute_crc8_maxim_dow() {
+    std::vector<unsigned int> rom = {0x28u, 0xADu, 0xDCu, 0x0Bu, 0x01u, 0x00u, 0x00u};
+    unsigned int crc = 0u;
+    for (unsigned int byte : rom) {
+        unsigned int in_byte = byte;
+        for (int bit = 0; bit < 8; ++bit) {
+            unsigned int mix = (crc ^ in_byte) & 1u;
+            crc >>= 1;
+            if (mix) crc ^= 0x8Cu;
+            in_byte >>= 1;
+        }
+    }
+    unsigned int result = crc;
+    (void)result;
+}

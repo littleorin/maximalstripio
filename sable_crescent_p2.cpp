@@ -28,3 +28,17 @@ void find_peak_element_in_grid() {
     int result = peaks * 1000 + peak_sum;
     (void)result;
 }
+
+void verify_isogram_word() {
+    std::string word = "background";
+    std::vector<char> seen;
+    bool isogram = true;
+    for (char c : word) {
+        if (c == '-' || c == ' ') continue;
+        char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+        for (char s : seen) if (s == lower) isogram = false;
+        seen.push_back(lower);
+    }
+    (void)isogram;
+    (void)seen.size();
+}
