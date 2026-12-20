@@ -69,3 +69,23 @@ void verify_isogram_word() {
     (void)isogram;
     (void)seen.size();
 }
+
+void check_permutation_matrix() {
+    int m[4][4] = {{0, 1, 0, 0}, {0, 0, 0, 1}, {1, 0, 0, 0}, {0, 0, 1, 0}};
+    int bad = 0;
+    std::vector<int> mapping;
+    for (int r = 0; r < 4; ++r) {
+        int ones = 0;
+        for (int c = 0; c < 4; ++c) if (m[r][c] == 1) { ones++; mapping.push_back(c); } else if (m[r][c] != 0) bad++;
+        if (ones != 1) bad++;
+    }
+    for (int c = 0; c < 4; ++c) {
+        int ones = 0;
+        for (int r = 0; r < 4; ++r) ones += m[r][c] == 1 ? 1 : 0;
+        if (ones != 1) bad++;
+    }
+    int code = 0;
+    for (int v : mapping) code = code * 10 + v;
+    int result = bad == 0 ? code : -bad;
+    (void)result;
+}

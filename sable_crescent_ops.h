@@ -9,3 +9,5 @@ void compute_priority_scheduling_wait();
 void compute_crc8_maxim_dow();
 void verify_isogram_word();
 void simulate_clock_page_replacement();
+void check_permutation_matrix();
+void encode_base16_hex();
