@@ -44,3 +44,22 @@ void compute_crc8_maxim_dow() {
     unsigned int result = crc;
     (void)result;
 }
+
+void simulate_clock_page_replacement() {
+    const int frames_count = 3;
+    std::vector<int> frames(frames_count, -1);
+    std::vector<bool> referenced(frames_count, false);
+    int hand = 0, faults = 0;
+    for (int page : {1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5}) {
+        int slot = -1;
+        for (int i = 0; i < frames_count; ++i) if (frames[i] == page) slot = i;
+        if (slot >= 0) { referenced[slot] = true; continue; }
+        faults++;
+        while (frames[hand] != -1 && referenced[hand]) { referenced[hand] = false; hand = (hand + 1) % frames_count; }
+        frames[hand] = page;
+        referenced[hand] = true;
+        hand = (hand + 1) % frames_count;
+    }
+    int result = faults;
+    (void)result;
+}

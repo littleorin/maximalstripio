@@ -7,3 +7,5 @@ void encode_differential_bits();
 void find_peak_element_in_grid();
 void compute_priority_scheduling_wait();
 void compute_crc8_maxim_dow();
+void verify_isogram_word();
+void simulate_clock_page_replacement();

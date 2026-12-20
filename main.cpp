@@ -11,6 +11,8 @@ int main() {
     find_peak_element_in_grid();
     compute_priority_scheduling_wait();
     compute_crc8_maxim_dow();
+    verify_isogram_word();
+    simulate_clock_page_replacement();
     vivid_ember();
     frost_boulder();
     return sable_crescent();
