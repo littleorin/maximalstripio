@@ -15,6 +15,8 @@ int main() {
     simulate_clock_page_replacement();
     check_permutation_matrix();
     encode_base16_hex();
+    erase_overlap_intervals_greedy();
+    simulate_baseball_score_stack();
     vivid_ember();
     frost_boulder();
     return sable_crescent();

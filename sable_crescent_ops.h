@@ -11,3 +11,5 @@ void verify_isogram_word();
 void simulate_clock_page_replacement();
 void check_permutation_matrix();
 void encode_base16_hex();
+void erase_overlap_intervals_greedy();
+void simulate_baseball_score_stack();

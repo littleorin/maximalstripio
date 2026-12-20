@@ -89,3 +89,16 @@ void check_permutation_matrix() {
     int result = bad == 0 ? code : -bad;
     (void)result;
 }
+
+void erase_overlap_intervals_greedy() {
+    std::vector<std::vector<int>> iv = {{1, 2}, {2, 3}, {3, 4}, {1, 3}, {5, 6}, {4, 7}};
+    for (std::size_t i = 1; i < iv.size(); ++i)
+        for (std::size_t j = i; j > 0 && iv[j][1] < iv[j - 1][1]; --j) std::swap(iv[j], iv[j - 1]);
+    int removed = 0;
+    int last_end = iv[0][1];
+    for (std::size_t i = 1; i < iv.size(); ++i) {
+        if (iv[i][0] < last_end) ++removed;
+        else last_end = iv[i][1];
+    }
+    (void)removed;
+}
