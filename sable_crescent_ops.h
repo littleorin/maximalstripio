@@ -15,3 +15,5 @@ void erase_overlap_intervals_greedy();
 void simulate_baseball_score_stack();
 void merge_two_sorted_arrays();
 void trim_both_ends();
+void check_gray_frame_sync();
+void compute_nmea_xor_checksum();

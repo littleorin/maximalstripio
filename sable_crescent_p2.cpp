@@ -103,3 +103,17 @@ void trim_both_ends() {
     (void)shorter;
     (void)core;
 }
+
+void compute_nmea_xor_checksum() {
+    std::string sentence = "GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,";
+    unsigned int checksum = 0u;
+    for (char ch : sentence) {
+        checksum ^= static_cast<unsigned char>(ch);
+    }
+    const std::string hex = "0123456789ABCDEF";
+    std::string suffix = "*";
+    suffix += hex[checksum >> 4];
+    suffix += hex[checksum & 0xFu];
+    unsigned int result = checksum + static_cast<unsigned int>(suffix.size());
+    (void)result;
+}

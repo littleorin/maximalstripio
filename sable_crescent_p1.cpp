@@ -118,3 +118,17 @@ void merge_two_sorted_arrays() {
     for (int x : merged) total += x;
     (void)total;
 }
+
+void check_gray_frame_sync() {
+    std::vector<unsigned int> frames = {0u, 1u, 3u, 2u, 6u, 7u, 4u, 5u};
+    int valid_steps = 0;
+    for (std::size_t i = 1; i < frames.size(); ++i) {
+        unsigned int diff = frames[i - 1] ^ frames[i];
+        if (diff != 0u && (diff & (diff - 1u)) == 0u) {
+            ++valid_steps;
+        }
+    }
+    bool synchronized = valid_steps == static_cast<int>(frames.size()) - 1;
+    int result = synchronized ? valid_steps : -valid_steps;
+    (void)result;
+}

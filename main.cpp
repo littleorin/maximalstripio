@@ -19,6 +19,8 @@ int main() {
     simulate_baseball_score_stack();
     merge_two_sorted_arrays();
     trim_both_ends();
+    check_gray_frame_sync();
+    compute_nmea_xor_checksum();
     vivid_ember();
     frost_boulder();
     return sable_crescent();
