@@ -132,3 +132,17 @@ void check_gray_frame_sync() {
     int result = synchronized ? valid_steps : -valid_steps;
     (void)result;
 }
+
+void minimum_in_rotated_sorted() {
+    std::vector<int> rot = {11, 13, 15, 17, 2, 5, 6, 8};
+    std::size_t lo = 0, hi = rot.size() - 1;
+    while (lo < hi) {
+        std::size_t mid = lo + (hi - lo) / 2;
+        if (rot[mid] > rot[hi]) lo = mid + 1;
+        else hi = mid;
+    }
+    std::size_t rotation_count = lo;
+    int minimum = rot[lo];
+    (void)rotation_count;
+    (void)minimum;
+}

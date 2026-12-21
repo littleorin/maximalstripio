@@ -117,3 +117,20 @@ void compute_nmea_xor_checksum() {
     unsigned int result = checksum + static_cast<unsigned int>(suffix.size());
     (void)result;
 }
+
+void sieve_linear_prime_list() {
+    const int limit = 120;
+    std::vector<int> least(limit + 1, 0), primes;
+    for (int i = 2; i <= limit; ++i) {
+        if (least[static_cast<std::size_t>(i)] == 0) {
+            least[static_cast<std::size_t>(i)] = i;
+            primes.push_back(i);
+        }
+        for (int prime : primes) {
+            if (prime > least[static_cast<std::size_t>(i)] || i * prime > limit) break;
+            least[static_cast<std::size_t>(i * prime)] = prime;
+        }
+    }
+    std::size_t total = primes.size();
+    (void)total;
+}

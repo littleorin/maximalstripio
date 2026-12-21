@@ -21,6 +21,8 @@ int main() {
     trim_both_ends();
     check_gray_frame_sync();
     compute_nmea_xor_checksum();
+    minimum_in_rotated_sorted();
+    sieve_linear_prime_list();
     vivid_ember();
     frost_boulder();
     return sable_crescent();
