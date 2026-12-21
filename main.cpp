@@ -23,6 +23,8 @@ int main() {
     compute_nmea_xor_checksum();
     minimum_in_rotated_sorted();
     sieve_linear_prime_list();
+    fit_linear_regression_slope();
+    compute_heptagonal_number();
     vivid_ember();
     frost_boulder();
     return sable_crescent();

@@ -134,3 +134,14 @@ void sieve_linear_prime_list() {
     std::size_t total = primes.size();
     (void)total;
 }
+
+void compute_heptagonal_number() {
+    int n = 14;
+    long long heptagonal = 0;
+    int increment = 1;
+    for (int k = 1; k <= n; ++k) {
+        heptagonal += increment;
+        increment += 5;
+    }
+    (void)heptagonal;
+}

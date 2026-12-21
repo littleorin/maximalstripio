@@ -19,3 +19,5 @@ void check_gray_frame_sync();
 void compute_nmea_xor_checksum();
 void minimum_in_rotated_sorted();
 void sieve_linear_prime_list();
+void fit_linear_regression_slope();
+void compute_heptagonal_number();

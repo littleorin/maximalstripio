@@ -146,3 +146,16 @@ void minimum_in_rotated_sorted() {
     (void)rotation_count;
     (void)minimum;
 }
+
+void fit_linear_regression_slope() {
+    std::vector<double> x = {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
+    std::vector<double> y = {1.2, 2.8, 4.5, 6.1, 8.3, 9.7};
+    double n = static_cast<double>(x.size());
+    double sx = 0.0, sy = 0.0, sxy = 0.0, sxx = 0.0;
+    for (std::size_t i = 0; i < x.size(); ++i) {
+        sx += x[i]; sy += y[i]; sxy += x[i] * y[i]; sxx += x[i] * x[i];
+    }
+    double denominator = n * sxx - sx * sx;
+    double slope = denominator != 0.0 ? (n * sxy - sx * sy) / denominator : 0.0;
+    (void)slope;
+}
