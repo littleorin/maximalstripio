@@ -13,3 +13,5 @@ void check_permutation_matrix();
 void encode_base16_hex();
 void erase_overlap_intervals_greedy();
 void simulate_baseball_score_stack();
+void merge_two_sorted_arrays();
+void trim_both_ends();

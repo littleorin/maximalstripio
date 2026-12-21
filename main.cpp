@@ -17,6 +17,8 @@ int main() {
     encode_base16_hex();
     erase_overlap_intervals_greedy();
     simulate_baseball_score_stack();
+    merge_two_sorted_arrays();
+    trim_both_ends();
     vivid_ember();
     frost_boulder();
     return sable_crescent();

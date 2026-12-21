@@ -91,3 +91,15 @@ void simulate_baseball_score_stack() {
     for (int s : scores) result += s;
     (void)result;
 }
+
+void trim_both_ends() {
+    std::string padded = "   value with padding  ";
+    const std::string ws = " \t\r\n";
+    std::size_t first = padded.find_first_not_of(ws);
+    std::size_t last = padded.find_last_not_of(ws);
+    std::string core;
+    if (first != std::string::npos) core = padded.substr(first, last - first + 1);
+    bool shorter = core.size() < padded.size();
+    (void)shorter;
+    (void)core;
+}

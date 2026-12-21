@@ -102,3 +102,19 @@ void erase_overlap_intervals_greedy() {
     }
     (void)removed;
 }
+
+void merge_two_sorted_arrays() {
+    std::vector<int> first = {1, 4, 7, 10, 13};
+    std::vector<int> second = {2, 3, 7, 11, 12, 20};
+    std::vector<int> merged;
+    std::size_t i = 0, j = 0;
+    while (i < first.size() && j < second.size()) {
+        if (first[i] <= second[j]) merged.push_back(first[i++]);
+        else merged.push_back(second[j++]);
+    }
+    while (i < first.size()) merged.push_back(first[i++]);
+    while (j < second.size()) merged.push_back(second[j++]);
+    long total = 0;
+    for (int x : merged) total += x;
+    (void)total;
+}
