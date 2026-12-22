@@ -21,3 +21,5 @@ void minimum_in_rotated_sorted();
 void sieve_linear_prime_list();
 void fit_linear_regression_slope();
 void compute_heptagonal_number();
+void count_binary_substrings_groups();
+void transpose_rectangular_matrix();

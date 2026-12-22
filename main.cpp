@@ -25,6 +25,8 @@ int main() {
     sieve_linear_prime_list();
     fit_linear_regression_slope();
     compute_heptagonal_number();
+    count_binary_substrings_groups();
+    transpose_rectangular_matrix();
     vivid_ember();
     frost_boulder();
     return sable_crescent();

@@ -159,3 +159,19 @@ void fit_linear_regression_slope() {
     double slope = denominator != 0.0 ? (n * sxy - sx * sy) / denominator : 0.0;
     (void)slope;
 }
+
+void count_binary_substrings_groups() {
+    std::string s = "00110011";
+    int prev_group = 0, cur_group = 1, total = 0;
+    for (std::size_t i = 1; i < s.size(); ++i) {
+        if (s[i] == s[i - 1]) {
+            ++cur_group;
+        } else {
+            total += prev_group < cur_group ? prev_group : cur_group;
+            prev_group = cur_group;
+            cur_group = 1;
+        }
+    }
+    total += prev_group < cur_group ? prev_group : cur_group;
+    (void)total;
+}
