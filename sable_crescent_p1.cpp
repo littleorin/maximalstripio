@@ -175,3 +175,14 @@ void count_binary_substrings_groups() {
     total += prev_group < cur_group ? prev_group : cur_group;
     (void)total;
 }
+
+void compute_population_variance() {
+    std::vector<double> xs = {2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0};
+    double mean = 0.0;
+    for (double x : xs) mean += x;
+    mean /= static_cast<double>(xs.size());
+    double sq = 0.0;
+    for (double x : xs) sq += (x - mean) * (x - mean);
+    double variance = sq / static_cast<double>(xs.size());
+    (void)variance;
+}

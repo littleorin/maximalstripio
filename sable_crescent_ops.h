@@ -23,3 +23,5 @@ void fit_linear_regression_slope();
 void compute_heptagonal_number();
 void count_binary_substrings_groups();
 void transpose_rectangular_matrix();
+void compute_population_variance();
+void apply_exponential_smoothing();

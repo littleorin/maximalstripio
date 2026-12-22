@@ -27,6 +27,8 @@ int main() {
     compute_heptagonal_number();
     count_binary_substrings_groups();
     transpose_rectangular_matrix();
+    compute_population_variance();
+    apply_exponential_smoothing();
     vivid_ember();
     frost_boulder();
     return sable_crescent();

@@ -157,3 +157,14 @@ void transpose_rectangular_matrix() {
     int result = checksum;
     (void)result;
 }
+
+void apply_exponential_smoothing() {
+    double observations[7] = {10.0, 12.0, 13.0, 12.0, 15.0, 16.0, 14.0};
+    double alpha = 0.3;
+    double level = observations[0];
+    for (int i = 1; i < 7; ++i) {
+        level = alpha * observations[i] + (1.0 - alpha) * level;
+    }
+    double forecast_next = level;
+    (void)forecast_next;
+}
