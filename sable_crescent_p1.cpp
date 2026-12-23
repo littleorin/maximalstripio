@@ -219,3 +219,21 @@ void count_paths_with_obstacles() {
     long long result = ways[rows - 1][cols - 1];
     (void)result;
 }
+
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}

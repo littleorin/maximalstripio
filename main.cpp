@@ -33,6 +33,8 @@ int main() {
     absolute_diff();
     count_paths_with_obstacles();
     sum_narayana_row();
+    simulate_combination_lock();
+    compute_mst_weight_prim();
     vivid_ember();
     frost_boulder();
     return sable_crescent();

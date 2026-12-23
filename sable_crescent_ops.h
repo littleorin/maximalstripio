@@ -29,3 +29,5 @@ void encode_base64_text();
 void absolute_diff();
 void count_paths_with_obstacles();
 void sum_narayana_row();
+void simulate_combination_lock();
+void compute_mst_weight_prim();
