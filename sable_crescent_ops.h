@@ -27,3 +27,5 @@ void compute_population_variance();
 void apply_exponential_smoothing();
 void encode_base64_text();
 void absolute_diff();
+void count_paths_with_obstacles();
+void sum_narayana_row();

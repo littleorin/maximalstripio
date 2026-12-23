@@ -31,6 +31,8 @@ int main() {
     apply_exponential_smoothing();
     encode_base64_text();
     absolute_diff();
+    count_paths_with_obstacles();
+    sum_narayana_row();
     vivid_ember();
     frost_boulder();
     return sable_crescent();

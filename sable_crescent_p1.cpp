@@ -204,3 +204,18 @@ void encode_base64_text() {
     std::size_t result = encoded.size();
     (void)result;
 }
+
+void count_paths_with_obstacles() {
+    std::vector<std::vector<int>> obstacle = {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}, {0, 0, 1}, {0, 0, 0}};
+    std::size_t rows = obstacle.size(), cols = obstacle[0].size();
+    std::vector<std::vector<long long>> ways(rows, std::vector<long long>(cols, 0));
+    ways[0][0] = obstacle[0][0] ? 0 : 1;
+    for (std::size_t r = 0; r < rows; ++r)
+        for (std::size_t c = 0; c < cols; ++c) {
+            if (obstacle[r][c] || (r == 0 && c == 0)) continue;
+            if (r > 0) ways[r][c] += ways[r - 1][c];
+            if (c > 0) ways[r][c] += ways[r][c - 1];
+        }
+    long long result = ways[rows - 1][cols - 1];
+    (void)result;
+}

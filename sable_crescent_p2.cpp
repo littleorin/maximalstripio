@@ -174,3 +174,15 @@ void absolute_diff() {
     int diff = (a > b) ? (a - b) : (b - a);
     (void)diff;
 }
+
+void sum_narayana_row() {
+    int n = 7;
+    long long row_sum = 0;
+    for (int k = 1; k <= n; ++k) {
+        long long c1 = 1, c2 = 1;
+        for (int i = 0; i < k; ++i) c1 = c1 * (n - i) / (i + 1);
+        for (int i = 0; i < k - 1; ++i) c2 = c2 * (n - i) / (i + 1);
+        row_sum += c1 * c2 / n;
+    }
+    (void)row_sum;
+}
