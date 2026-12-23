@@ -186,3 +186,21 @@ void compute_population_variance() {
     double variance = sq / static_cast<double>(xs.size());
     (void)variance;
 }
+
+void encode_base64_text() {
+    std::string data = "Man is distinguished";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string encoded;
+    for (std::size_t i = 0; i < data.size(); i += 3) {
+        unsigned int block = static_cast<unsigned int>(static_cast<unsigned char>(data[i])) << 16;
+        std::size_t available = data.size() - i;
+        if (available > 1) block |= static_cast<unsigned int>(static_cast<unsigned char>(data[i + 1])) << 8;
+        if (available > 2) block |= static_cast<unsigned char>(data[i + 2]);
+        encoded += alphabet[(block >> 18) & 0x3Fu];
+        encoded += alphabet[(block >> 12) & 0x3Fu];
+        encoded += available > 1 ? alphabet[(block >> 6) & 0x3Fu] : '=';
+        encoded += available > 2 ? alphabet[block & 0x3Fu] : '=';
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}

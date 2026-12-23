@@ -168,3 +168,9 @@ void apply_exponential_smoothing() {
     double forecast_next = level;
     (void)forecast_next;
 }
+
+void absolute_diff() {
+    int a = 41, b = 90;
+    int diff = (a > b) ? (a - b) : (b - a);
+    (void)diff;
+}

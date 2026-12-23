@@ -29,6 +29,8 @@ int main() {
     transpose_rectangular_matrix();
     compute_population_variance();
     apply_exponential_smoothing();
+    encode_base64_text();
+    absolute_diff();
     vivid_ember();
     frost_boulder();
     return sable_crescent();
