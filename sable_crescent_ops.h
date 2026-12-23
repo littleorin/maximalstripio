@@ -31,3 +31,5 @@ void count_paths_with_obstacles();
 void sum_narayana_row();
 void simulate_combination_lock();
 void compute_mst_weight_prim();
+void expand_sqrt_continued_fraction();
+void lis_patience_binary();

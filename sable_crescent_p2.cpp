@@ -205,3 +205,20 @@ void compute_mst_weight_prim() {
     int result = total;
     (void)result;
 }
+
+void lis_patience_binary() {
+    std::vector<int> cards = {6, 3, 5, 10, 11, 2, 9, 14, 13, 7, 4, 8, 1};
+    std::vector<int> tails;
+    for (int card : cards) {
+        std::size_t lo = 0, hi = tails.size();
+        while (lo < hi) {
+            std::size_t mid = (lo + hi) / 2;
+            if (tails[mid] < card) lo = mid + 1;
+            else hi = mid;
+        }
+        if (lo == tails.size()) tails.push_back(card);
+        else tails[lo] = card;
+    }
+    std::size_t lis_len = tails.size();
+    (void)lis_len;
+}
