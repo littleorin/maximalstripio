@@ -31,5 +31,3 @@ void sum_narayana_row();
 void simulate_combination_lock();
 void compute_mst_weight_prim();
 void lis_patience_binary();
-void verify_isogram_word();
-void expand_sqrt_continued_fraction();
