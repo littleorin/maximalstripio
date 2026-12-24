@@ -35,6 +35,8 @@ int main() {
     simulate_combination_lock();
     compute_mst_weight_prim();
     lis_patience_binary();
+    verify_isogram_word();
+    expand_sqrt_continued_fraction();
     vivid_ember();
     frost_boulder();
     return sable_crescent();
