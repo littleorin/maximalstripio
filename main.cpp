@@ -11,7 +11,6 @@ int main() {
     find_peak_element_in_grid();
     compute_priority_scheduling_wait();
     compute_crc8_maxim_dow();
-    verify_isogram_word();
     simulate_clock_page_replacement();
     check_permutation_matrix();
     encode_base16_hex();
@@ -35,7 +34,6 @@ int main() {
     sum_narayana_row();
     simulate_combination_lock();
     compute_mst_weight_prim();
-    expand_sqrt_continued_fraction();
     lis_patience_binary();
     vivid_ember();
     frost_boulder();

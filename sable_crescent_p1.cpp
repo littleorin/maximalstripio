@@ -56,201 +56,163 @@ void compute_priority_scheduling_wait() {
     (void)result;
 }
 
-void verify_isogram_word() {
-    std::string word = "background";
-    std::vector<char> seen;
-    bool isogram = true;
-    for (char c : word) {
-        if (c == '-' || c == ' ') continue;
-        char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
-        for (char s : seen) if (s == lower) isogram = false;
-        seen.push_back(lower);
+void simulate_clock_page_replacement() {
+    const int frames_count = 3;
+    std::vector<int> frames(frames_count, -1);
+    std::vector<bool> referenced(frames_count, false);
+    int hand = 0, faults = 0;
+    for (int page : {1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5}) {
+        int slot = -1;
+        for (int i = 0; i < frames_count; ++i) if (frames[i] == page) slot = i;
+        if (slot >= 0) { referenced[slot] = true; continue; }
+        faults++;
+        while (frames[hand] != -1 && referenced[hand]) { referenced[hand] = false; hand = (hand + 1) % frames_count; }
+        frames[hand] = page;
+        referenced[hand] = true;
+        hand = (hand + 1) % frames_count;
     }
-    (void)isogram;
-    (void)seen.size();
-}
-
-void check_permutation_matrix() {
-    int m[4][4] = {{0, 1, 0, 0}, {0, 0, 0, 1}, {1, 0, 0, 0}, {0, 0, 1, 0}};
-    int bad = 0;
-    std::vector<int> mapping;
-    for (int r = 0; r < 4; ++r) {
-        int ones = 0;
-        for (int c = 0; c < 4; ++c) if (m[r][c] == 1) { ones++; mapping.push_back(c); } else if (m[r][c] != 0) bad++;
-        if (ones != 1) bad++;
-    }
-    for (int c = 0; c < 4; ++c) {
-        int ones = 0;
-        for (int r = 0; r < 4; ++r) ones += m[r][c] == 1 ? 1 : 0;
-        if (ones != 1) bad++;
-    }
-    int code = 0;
-    for (int v : mapping) code = code * 10 + v;
-    int result = bad == 0 ? code : -bad;
+    int result = faults;
     (void)result;
 }
 
-void erase_overlap_intervals_greedy() {
-    std::vector<std::vector<int>> iv = {{1, 2}, {2, 3}, {3, 4}, {1, 3}, {5, 6}, {4, 7}};
-    for (std::size_t i = 1; i < iv.size(); ++i)
-        for (std::size_t j = i; j > 0 && iv[j][1] < iv[j - 1][1]; --j) std::swap(iv[j], iv[j - 1]);
-    int removed = 0;
-    int last_end = iv[0][1];
-    for (std::size_t i = 1; i < iv.size(); ++i) {
-        if (iv[i][0] < last_end) ++removed;
-        else last_end = iv[i][1];
+void encode_base16_hex() {
+    std::string data = "Hi!";
+    const std::string digits = "0123456789ABCDEF";
+    std::string hex;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch);
+        hex += digits[byte >> 4];
+        hex += digits[byte & 0x0Fu];
     }
-    (void)removed;
+    std::size_t result = hex.size();
+    (void)result;
 }
 
-void merge_two_sorted_arrays() {
-    std::vector<int> first = {1, 4, 7, 10, 13};
-    std::vector<int> second = {2, 3, 7, 11, 12, 20};
-    std::vector<int> merged;
-    std::size_t i = 0, j = 0;
-    while (i < first.size() && j < second.size()) {
-        if (first[i] <= second[j]) merged.push_back(first[i++]);
-        else merged.push_back(second[j++]);
+void simulate_baseball_score_stack() {
+    std::vector<std::string> ops = {"5", "2", "C", "D", "+", "7", "+", "D"};
+    std::vector<int> scores;
+    for (const std::string& op : ops) {
+        std::size_t n = scores.size();
+        if (op == "C") { if (n) scores.pop_back(); }
+        else if (op == "D") { if (n) scores.push_back(2 * scores.back()); }
+        else if (op == "+") { if (n >= 2) scores.push_back(scores[n - 1] + scores[n - 2]); }
+        else scores.push_back(std::stoi(op));
     }
-    while (i < first.size()) merged.push_back(first[i++]);
-    while (j < second.size()) merged.push_back(second[j++]);
-    long total = 0;
-    for (int x : merged) total += x;
+    int result = 0;
+    for (int s : scores) result += s;
+    (void)result;
+}
+
+void trim_both_ends() {
+    std::string padded = "   value with padding  ";
+    const std::string ws = " \t\r\n";
+    std::size_t first = padded.find_first_not_of(ws);
+    std::size_t last = padded.find_last_not_of(ws);
+    std::string core;
+    if (first != std::string::npos) core = padded.substr(first, last - first + 1);
+    bool shorter = core.size() < padded.size();
+    (void)shorter;
+    (void)core;
+}
+
+void compute_nmea_xor_checksum() {
+    std::string sentence = "GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,";
+    unsigned int checksum = 0u;
+    for (char ch : sentence) {
+        checksum ^= static_cast<unsigned char>(ch);
+    }
+    const std::string hex = "0123456789ABCDEF";
+    std::string suffix = "*";
+    suffix += hex[checksum >> 4];
+    suffix += hex[checksum & 0xFu];
+    unsigned int result = checksum + static_cast<unsigned int>(suffix.size());
+    (void)result;
+}
+
+void sieve_linear_prime_list() {
+    const int limit = 120;
+    std::vector<int> least(limit + 1, 0), primes;
+    for (int i = 2; i <= limit; ++i) {
+        if (least[static_cast<std::size_t>(i)] == 0) {
+            least[static_cast<std::size_t>(i)] = i;
+            primes.push_back(i);
+        }
+        for (int prime : primes) {
+            if (prime > least[static_cast<std::size_t>(i)] || i * prime > limit) break;
+            least[static_cast<std::size_t>(i * prime)] = prime;
+        }
+    }
+    std::size_t total = primes.size();
     (void)total;
 }
 
-void check_gray_frame_sync() {
-    std::vector<unsigned int> frames = {0u, 1u, 3u, 2u, 6u, 7u, 4u, 5u};
-    int valid_steps = 0;
-    for (std::size_t i = 1; i < frames.size(); ++i) {
-        unsigned int diff = frames[i - 1] ^ frames[i];
-        if (diff != 0u && (diff & (diff - 1u)) == 0u) {
-            ++valid_steps;
-        }
+void compute_heptagonal_number() {
+    int n = 14;
+    long long heptagonal = 0;
+    int increment = 1;
+    for (int k = 1; k <= n; ++k) {
+        heptagonal += increment;
+        increment += 5;
     }
-    bool synchronized = valid_steps == static_cast<int>(frames.size()) - 1;
-    int result = synchronized ? valid_steps : -valid_steps;
-    (void)result;
+    (void)heptagonal;
 }
 
-void minimum_in_rotated_sorted() {
-    std::vector<int> rot = {11, 13, 15, 17, 2, 5, 6, 8};
-    std::size_t lo = 0, hi = rot.size() - 1;
-    while (lo < hi) {
-        std::size_t mid = lo + (hi - lo) / 2;
-        if (rot[mid] > rot[hi]) lo = mid + 1;
-        else hi = mid;
-    }
-    std::size_t rotation_count = lo;
-    int minimum = rot[lo];
-    (void)rotation_count;
-    (void)minimum;
-}
-
-void fit_linear_regression_slope() {
-    std::vector<double> x = {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
-    std::vector<double> y = {1.2, 2.8, 4.5, 6.1, 8.3, 9.7};
-    double n = static_cast<double>(x.size());
-    double sx = 0.0, sy = 0.0, sxy = 0.0, sxx = 0.0;
-    for (std::size_t i = 0; i < x.size(); ++i) {
-        sx += x[i]; sy += y[i]; sxy += x[i] * y[i]; sxx += x[i] * x[i];
-    }
-    double denominator = n * sxx - sx * sx;
-    double slope = denominator != 0.0 ? (n * sxy - sx * sy) / denominator : 0.0;
-    (void)slope;
-}
-
-void count_binary_substrings_groups() {
-    std::string s = "00110011";
-    int prev_group = 0, cur_group = 1, total = 0;
-    for (std::size_t i = 1; i < s.size(); ++i) {
-        if (s[i] == s[i - 1]) {
-            ++cur_group;
-        } else {
-            total += prev_group < cur_group ? prev_group : cur_group;
-            prev_group = cur_group;
-            cur_group = 1;
-        }
-    }
-    total += prev_group < cur_group ? prev_group : cur_group;
-    (void)total;
-}
-
-void compute_population_variance() {
-    std::vector<double> xs = {2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0};
-    double mean = 0.0;
-    for (double x : xs) mean += x;
-    mean /= static_cast<double>(xs.size());
-    double sq = 0.0;
-    for (double x : xs) sq += (x - mean) * (x - mean);
-    double variance = sq / static_cast<double>(xs.size());
-    (void)variance;
-}
-
-void encode_base64_text() {
-    std::string data = "Man is distinguished";
-    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    std::string encoded;
-    for (std::size_t i = 0; i < data.size(); i += 3) {
-        unsigned int block = static_cast<unsigned int>(static_cast<unsigned char>(data[i])) << 16;
-        std::size_t available = data.size() - i;
-        if (available > 1) block |= static_cast<unsigned int>(static_cast<unsigned char>(data[i + 1])) << 8;
-        if (available > 2) block |= static_cast<unsigned char>(data[i + 2]);
-        encoded += alphabet[(block >> 18) & 0x3Fu];
-        encoded += alphabet[(block >> 12) & 0x3Fu];
-        encoded += available > 1 ? alphabet[(block >> 6) & 0x3Fu] : '=';
-        encoded += available > 2 ? alphabet[block & 0x3Fu] : '=';
-    }
-    std::size_t result = encoded.size();
-    (void)result;
-}
-
-void count_paths_with_obstacles() {
-    std::vector<std::vector<int>> obstacle = {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}, {0, 0, 1}, {0, 0, 0}};
-    std::size_t rows = obstacle.size(), cols = obstacle[0].size();
-    std::vector<std::vector<long long>> ways(rows, std::vector<long long>(cols, 0));
-    ways[0][0] = obstacle[0][0] ? 0 : 1;
+void transpose_rectangular_matrix() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    std::size_t rows = m.size(), cols = m[0].size();
+    std::vector<std::vector<int>> t(cols, std::vector<int>(rows, 0));
     for (std::size_t r = 0; r < rows; ++r)
-        for (std::size_t c = 0; c < cols; ++c) {
-            if (obstacle[r][c] || (r == 0 && c == 0)) continue;
-            if (r > 0) ways[r][c] += ways[r - 1][c];
-            if (c > 0) ways[r][c] += ways[r][c - 1];
-        }
-    long long result = ways[rows - 1][cols - 1];
+        for (std::size_t c = 0; c < cols; ++c) t[c][r] = m[r][c];
+    int checksum = 0;
+    for (std::size_t r = 0; r < cols; ++r) checksum += t[r].front() * static_cast<int>(r + 1) - t[r].back();
+    int result = checksum;
     (void)result;
 }
 
-void simulate_combination_lock() {
-    std::string dial = "3141592653";
-    const std::string secret = "159";
-    int matched = 0;
-    int unlocks = 0;
-    int resets = 0;
-    for (char digit : dial) {
-        if (digit == secret[matched]) matched++;
-        else {
-            if (matched > 0) resets++;
-            matched = digit == secret[0] ? 1 : 0;
-        }
-        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+void apply_exponential_smoothing() {
+    double observations[7] = {10.0, 12.0, 13.0, 12.0, 15.0, 16.0, 14.0};
+    double alpha = 0.3;
+    double level = observations[0];
+    for (int i = 1; i < 7; ++i) {
+        level = alpha * observations[i] + (1.0 - alpha) * level;
     }
-    int result = unlocks * 100 + resets * 10 + matched;
-    (void)result;
+    double forecast_next = level;
+    (void)forecast_next;
 }
 
-void expand_sqrt_continued_fraction() {
-    int d = 23;
-    int a0 = 0;
-    while ((a0 + 1) * (a0 + 1) <= d) ++a0;
-    std::vector<int> period;
-    int m = 0, q = 1, a = a0;
-    for (int guard = 0; guard < 50; ++guard) {
-        m = q * a - m;
-        q = (d - m * m) / q;
-        a = (a0 + m) / q;
-        period.push_back(a);
-        if (a == 2 * a0) break;
+void absolute_diff() {
+    int a = 41, b = 90;
+    int diff = (a > b) ? (a - b) : (b - a);
+    (void)diff;
+}
+
+void sum_narayana_row() {
+    int n = 7;
+    long long row_sum = 0;
+    for (int k = 1; k <= n; ++k) {
+        long long c1 = 1, c2 = 1;
+        for (int i = 0; i < k; ++i) c1 = c1 * (n - i) / (i + 1);
+        for (int i = 0; i < k - 1; ++i) c2 = c2 * (n - i) / (i + 1);
+        row_sum += c1 * c2 / n;
     }
-    std::size_t period_length = period.size();
-    (void)period_length;
+    (void)row_sum;
+}
+
+void compute_mst_weight_prim() {
+    const int n = 5;
+    std::vector<std::vector<int>> w = {
+        {0, 2, 0, 6, 0}, {2, 0, 3, 8, 5}, {0, 3, 0, 0, 7}, {6, 8, 0, 0, 9}, {0, 5, 7, 9, 0}};
+    std::vector<int> key(n, 1000);
+    std::vector<bool> in_tree(n, false);
+    key[0] = 0;
+    int total = 0;
+    for (int count = 0; count < n; ++count) {
+        int u = -1;
+        for (int v = 0; v < n; ++v) if (!in_tree[v] && (u < 0 || key[v] < key[u])) u = v;
+        in_tree[u] = true;
+        total += key[u];
+        for (int v = 0; v < n; ++v) if (w[u][v] > 0 && !in_tree[v] && w[u][v] < key[v]) key[v] = w[u][v];
+    }
+    int result = total;
+    (void)result;
 }
